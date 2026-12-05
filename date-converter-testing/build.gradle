@@ -1,0 +1,77 @@
+plugins {
+    id 'java'
+    id 'jacoco'
+    id 'info.solidsoft.pitest' version '1.19.0'
+}
+
+group = 'org.example'
+version = '1.0.0'
+
+repositories { mavenCentral() }
+
+java {
+    toolchain { languageVersion = JavaLanguageVersion.of(17) }
+}
+
+dependencies {
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+test {
+    useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+
+jacoco {
+    toolVersion = '0.8.12'
+}
+
+jacocoTestReport {
+    dependsOn test
+    reports {
+        xml.required = true
+        html.required = true
+    }
+}
+
+// Run independent suites with: gradle combinatorialTest categoryPartitionTest metamorphicTest
+['Combinatorial', 'CategoryPartition', 'Metamorphic'].each { suite ->
+    def taskName = suite.substring(0, 1).toLowerCase() + suite.substring(1) + 'Test'
+    def suiteTask = tasks.register(taskName, Test) {
+        group = 'verification'
+        description = "Run only ${suite}Test"
+        useJUnitPlatform()
+        testClassesDirs = sourceSets.test.output.classesDirs
+        classpath = sourceSets.test.runtimeClasspath
+        filter { includeTestsMatching "org.example.date.${suite}Test" }
+        jacoco.destinationFile = layout.buildDirectory.file("jacoco/${taskName}.exec").get().asFile
+    }
+    tasks.register("${taskName}Coverage", JacocoReport) {
+        group = 'verification'
+        dependsOn suiteTask
+        executionData.from(
+        layout.buildDirectory.file("jacoco/${taskName}.exec")
+        )
+        sourceSets sourceSets.main
+        reports {
+            xml.required = true
+            html.required = true
+            xml.outputLocation = layout.buildDirectory.file("reports/jacoco/${taskName}/coverage.xml")
+            html.outputLocation = layout.buildDirectory.dir("reports/jacoco/${taskName}/html")
+        }
+    }
+}
+
+// Mutation suite can be selected with -Psuite=Combinatorial (or CategoryPartition, Metamorphic)
+def selectedSuite = providers.gradleProperty('suite').orNull
+pitest {
+    junit5PluginVersion = '1.2.2'
+    pitestVersion = '1.18.2'
+    targetClasses = ['org.example.date.DateConverter']
+    targetTests = selectedSuite ? ["org.example.date.${selectedSuite}Test"] : ['org.example.date.*Test']
+    threads = 2
+    outputFormats = ['XML', 'HTML']
+    timestampedReports = false
+    mutationThreshold = 0
+}
