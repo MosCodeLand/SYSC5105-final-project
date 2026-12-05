@@ -1,0 +1,4 @@
+# AI USE LABEL: written with Claude Code (Claude Opus 5.5), 2026-12-05, build setup only.
+gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary

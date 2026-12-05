@@ -1,1 +1,7 @@
+// AI USE LABEL: Edited with Claude Code (Anthropic, model Claude Opus 5.5) on 2026-12-05
+// (build setup only): adds the toolchain resolver so Gradle can download JDK 17 if needed.
+plugins {
+    id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}
+
 rootProject.name = 'date-converter-testing'

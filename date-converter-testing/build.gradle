@@ -1,77 +1,159 @@
+/*
+ * AI USE LABEL: Build configuration written with Claude Code (Anthropic, model Claude Opus 5.5)
+ * on 2026-12-05 (Gradle, JUnit 5, JaCoCo and PIT setup only). Contains no test inputs,
+ * expected outputs, categories, combinatorial models or metamorphic relations.
+ *
+ * One run = one program x one technique x one phase, chosen with Gradle properties:
+ *   -Pprogram=date|quadratic                                     (default: both)
+ *   -Ptechnique=CategoryPartition|Combinatorial|Metamorphic|All  (default: All)
+ *   -Pphase=before|after                                         (default: after)
+ *
+ * Test classes are picked by name:
+ *   DateHelper tests: class name contains "DateHelper<Technique>"  e.g. DateHelperMetamorphicTest
+ *   Quadratic tests:  class name contains "Quadratic<Technique>"   e.g. QuadraticCombinatorialTest
+ *                     (Quadratic is in the default package, so its tests must be too)
+ *   Improvement-step tests: class name also contains "Improved"   e.g. DateHelperMetamorphicImprovedTest
+ *     phase=before leaves them out; phase=after includes them.
+ *
+ *   gradle suiteCoverage -Pprogram=date -Ptechnique=Metamorphic -Pphase=before
+ *       -> build/reports/jacoco/date-Metamorphic-before/{coverage.xml,html/}
+ *   gradle pitest -Pprogram=date -Ptechnique=Metamorphic -Pphase=before
+ *       -> build/reports/pitest/date-Metamorphic-before/{mutations.xml,index.html}
+ */
 plugins {
     id 'java'
     id 'jacoco'
     id 'info.solidsoft.pitest' version '1.19.0'
 }
 
-group = 'org.example'
+group = 'sysc5105'
 version = '1.0.0'
 
 repositories { mavenCentral() }
 
+// Pinned to JDK 17: newer JDKs (20+) format "hh:mm a" with a narrow no-break space before
+// AM/PM, which changes DateHelper output. settings.gradle lets Gradle download JDK 17 if missing.
 java {
     toolchain { languageVersion = JavaLanguageVersion.of(17) }
 }
 
 dependencies {
-    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testImplementation platform('org.junit:junit-bom:5.11.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-}
-
-test {
-    useJUnitPlatform()
-    finalizedBy jacocoTestReport
 }
 
 jacoco {
     toolVersion = '0.8.12'
 }
 
+// ---- Selection -------------------------------------------------------------------------
+def PROGRAMS = [
+    date     : [prefix: 'DateHelper', pitTargets: ['com.fastaccess.tfl.helper.*'],
+                coverageIncludes: ['com/fastaccess/tfl/helper/**']],
+    quadratic: [prefix: 'Quadratic',  pitTargets: ['Quadratic'],
+                coverageIncludes: ['Quadratic.class']],
+]
+def TECHNIQUES = ['CategoryPartition', 'Combinatorial', 'Metamorphic', 'All']
+def PHASES = ['before', 'after']
+
+def programProp = providers.gradleProperty('program').getOrElse('all')
+def techniqueProp = providers.gradleProperty('technique').getOrElse('All')
+def phaseProp = providers.gradleProperty('phase').getOrElse('after')
+
+if (programProp != 'all' && !PROGRAMS.containsKey(programProp)) {
+    throw new GradleException("Unknown -Pprogram=${programProp}; use one of ${PROGRAMS.keySet()}")
+}
+if (!TECHNIQUES.contains(techniqueProp)) {
+    throw new GradleException("Unknown -Ptechnique=${techniqueProp}; use one of ${TECHNIQUES}")
+}
+if (!PHASES.contains(phaseProp)) {
+    throw new GradleException("Unknown -Pphase=${phaseProp}; use one of ${PHASES}")
+}
+
+def selectedPrograms = programProp == 'all' ? PROGRAMS.keySet().toList() : [programProp]
+def runId = "${programProp}-${techniqueProp}-${phaseProp}"
+def testPatterns = selectedPrograms.collect { p ->
+    def prefix = PROGRAMS[p].prefix
+    techniqueProp == 'All' ? "*${prefix}*Test" : "*${prefix}${techniqueProp}*Test"
+}
+def excludedPatterns = phaseProp == 'before' ? ['*Improved*'] : []
+
+// Fixed locale and time zone: DateHelper uses Locale.getDefault() and the default time zone.
+def JVM_SETTINGS = ['-Duser.language=en', '-Duser.country=US', '-Duser.timezone=UTC']
+
+tasks.withType(Test).configureEach {
+    useJUnitPlatform()
+    jvmArgs JVM_SETTINGS
+}
+
+test {
+    finalizedBy jacocoTestReport
+}
+
 jacocoTestReport {
     dependsOn test
+    classDirectories.setFrom(files(sourceSets.main.output.classesDirs.files.collect {
+        fileTree(dir: it, includes: PROGRAMS.values().collectMany { it.coverageIncludes })
+    }))
     reports {
         xml.required = true
         html.required = true
     }
 }
 
-// Run independent suites with: gradle combinatorialTest categoryPartitionTest metamorphicTest
-['Combinatorial', 'CategoryPartition', 'Metamorphic'].each { suite ->
-    def taskName = suite.substring(0, 1).toLowerCase() + suite.substring(1) + 'Test'
-    def suiteTask = tasks.register(taskName, Test) {
-        group = 'verification'
-        description = "Run only ${suite}Test"
-        useJUnitPlatform()
-        testClassesDirs = sourceSets.test.output.classesDirs
-        classpath = sourceSets.test.runtimeClasspath
-        filter { includeTestsMatching "org.example.date.${suite}Test" }
-        jacoco.destinationFile = layout.buildDirectory.file("jacoco/${taskName}.exec").get().asFile
+// ---- One selected suite ----------------------------------------------------------------
+def suiteTest = tasks.register('suiteTest', Test) {
+    group = 'verification'
+    description = "Runs the tests selected by -Pprogram, -Ptechnique and -Pphase (${runId})"
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    filter {
+        testPatterns.each { includeTestsMatching it }
+        excludedPatterns.each { excludeTestsMatching it }
+        failOnNoMatchingTests = false
     }
-    tasks.register("${taskName}Coverage", JacocoReport) {
-        group = 'verification'
-        dependsOn suiteTask
-        executionData.from(
-        layout.buildDirectory.file("jacoco/${taskName}.exec")
-        )
-        sourceSets sourceSets.main
-        reports {
-            xml.required = true
-            html.required = true
-            xml.outputLocation = layout.buildDirectory.file("reports/jacoco/${taskName}/coverage.xml")
-            html.outputLocation = layout.buildDirectory.dir("reports/jacoco/${taskName}/html")
-        }
+    reports.junitXml.outputLocation = layout.buildDirectory.dir("test-results/${runId}")
+    reports.html.outputLocation = layout.buildDirectory.dir("reports/tests/${runId}")
+    jacoco.destinationFile = layout.buildDirectory.file("jacoco/${runId}.exec").get().asFile
+    // Always rerun, so every invocation is a fresh measurement.
+    outputs.upToDateWhen { false }
+    // A failing test (e.g. one that exposes a fault) is recorded in the JUnit XML,
+    // but does not stop the coverage report from being written.
+    ignoreFailures = true
+}
+
+tasks.register('suiteCoverage', JacocoReport) {
+    group = 'verification'
+    description = "JaCoCo report for the selected suite (${runId})"
+    dependsOn suiteTest
+    executionData.from(layout.buildDirectory.file("jacoco/${runId}.exec"))
+    sourceDirectories.from(sourceSets.main.allJava.srcDirs)
+    classDirectories.setFrom(files(sourceSets.main.output.classesDirs.files.collect {
+        fileTree(dir: it, includes: selectedPrograms.collectMany { PROGRAMS[it].coverageIncludes })
+    }))
+    onlyIf { layout.buildDirectory.file("jacoco/${runId}.exec").get().asFile.exists() }
+    reports {
+        xml.required = true
+        html.required = true
+        xml.outputLocation = layout.buildDirectory.file("reports/jacoco/${runId}/coverage.xml")
+        html.outputLocation = layout.buildDirectory.dir("reports/jacoco/${runId}/html")
     }
 }
 
-// Mutation suite can be selected with -Psuite=Combinatorial (or CategoryPartition, Metamorphic)
-def selectedSuite = providers.gradleProperty('suite').orNull
+// ---- Mutation testing (PIT) --------------------------------------------------------------
 pitest {
-    junit5PluginVersion = '1.2.2'
     pitestVersion = '1.18.2'
-    targetClasses = ['org.example.date.DateConverter']
-    targetTests = selectedSuite ? ["org.example.date.${selectedSuite}Test"] : ['org.example.date.*Test']
-    threads = 2
-    outputFormats = ['XML', 'HTML']
+    junit5PluginVersion = '1.2.2'
+    targetClasses = selectedPrograms.collectMany { PROGRAMS[it].pitTargets }
+    targetTests = testPatterns
+    excludedTestClasses = excludedPatterns
+    mutators = ['DEFAULTS']
+    threads = 1
     timestampedReports = false
+    outputFormats = ['XML', 'HTML']
+    exportLineCoverage = true
+    jvmArgs = JVM_SETTINGS
     mutationThreshold = 0
+    reportDir = layout.buildDirectory.dir("reports/pitest/${runId}")
 }
