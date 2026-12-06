@@ -190,12 +190,16 @@ def main():
 
     gradle = find_gradle(args.gradle)
     RESULTS.mkdir(exist_ok=True)
+    # Remove the previous run's summary files first, so that if this run stops early
+    # (e.g. a compile error) no results from an earlier run are left looking current.
+    for old in ("summary.csv", "timing_runs.csv", "environment.txt"):
+        (RESULTS / old).unlink(missing_ok=True)
     write_environment(gradle, args)
 
     print("Compiling and warming up the Gradle daemon...")
     code, _ = run_gradle(gradle, ["clean", "testClasses"], {}, RESULTS / "logs" / "build.log")
     if code != 0:
-        raise SystemExit("Build failed: see results/logs/build.log")
+        raise SystemExit("Build failed: see results/logs/build.log. No summary was written.")
 
     summary_rows, timing_rows = [], []
     for program in args.program or PROGRAMS:
@@ -211,6 +215,11 @@ def main():
                 print(f"[{run_id}] tests + coverage")
 
                 code, _ = run_gradle(gradle, ["suiteCoverage"], props, logs / f"{run_id}-coverage.log")
+                if code != 0:
+                    # Failing tests do not fail this task (ignoreFailures), so a non-zero
+                    # exit means the build itself broke: stop rather than report old data.
+                    raise SystemExit(f"[{run_id}] Gradle failed: see {logs / f'{run_id}-coverage.log'}. "
+                                     "No summary was written.")
                 junit = read_junit(run_id)
                 row = {"program": program, "technique": technique, "phase": phase,
                        "tests": junit["tests"], "failures": junit["failures"],
