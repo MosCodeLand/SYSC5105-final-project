@@ -35,8 +35,19 @@ Use the included wrapper (`gradlew.bat` on Windows, `./gradlew` elsewhere); it p
 | JUnit | 5.11.4 | |
 | JaCoCo | 0.8.12 | branch and line counters; only the program's own classes |
 | PIT | 1.18.2, Gradle plugin 1.19.0, JUnit 5 plugin 1.2.2 | `DEFAULTS` mutators, 1 thread, XML + HTML |
+| Microsoft PICT | 3.7.4 (`pict.exe`, SHA-256 checked) | default settings: order 2 (pairwise), no randomization (`/r` not used), so output is deterministic |
 
 The locale, time zone and JDK are fixed because `DateHelper` uses `Locale.getDefault()` and the default time zone, and JDK 20+ formats AM/PM differently.
+
+## Combinatorial rows (PICT)
+
+The PICT model is `models/quadratic-pairwise.pict`. Its generated rows, numbered for traceability, are committed as `models/quadratic-pairwise.tsv`, and the tests read that file. To regenerate the rows (Windows only, since `pict.exe` is a Windows program; it is downloaded on first use):
+
+```bash
+gradlew generateQuadraticPairwise --rerun-tasks
+```
+
+Running the tests does not regenerate the rows, so the tests work on any OS.
 
 ## Where tests go
 

@@ -43,6 +43,51 @@ dependencies {
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
 
+
+def pictVersion = '3.7.4'
+def pictSha256 = '80ABA862739CF18B4FAA13D408163324D188A1C4EFCCDD977D9C5BA3F8950BBD'
+def pairwiseModel = layout.projectDirectory.file('models/quadratic-pairwise.pict')
+def pairwiseOutput = layout.projectDirectory.file('models/quadratic-pairwise.tsv')
+
+tasks.register('generateQuadraticPairwise') {
+    group = 'verification'
+    description = 'Generate the quadratic solver pairwise cases with Microsoft PICT.'
+    inputs.file(pairwiseModel)
+    outputs.file(pairwiseOutput)
+    doLast {
+        def pict = layout.buildDirectory.file("tools/pict-${pictVersion}.exe").get().asFile
+        if (!pict.exists()) {
+            pict.parentFile.mkdirs()
+            def url = new URL("https://github.com/microsoft/pict/releases/download/v${pictVersion}/pict.exe")
+            url.openStream().withCloseable { stream -> pict.withOutputStream { out -> out << stream } }
+        }
+        def digest = java.security.MessageDigest.getInstance('SHA-256').digest(pict.bytes)
+            .collect { String.format('%02X', it) }.join()
+        if (digest != pictSha256) {
+            throw new GradleException("PICT ${pictVersion} checksum mismatch: ${digest}")
+        }
+
+        def process = new ProcessBuilder(pict.absolutePath, pairwiseModel.asFile.absolutePath)
+            .redirectErrorStream(true).start()
+        def pictOutput = process.inputStream.getText('UTF-8')
+        def exitCode = process.waitFor()
+        if (exitCode != 0) {
+            throw new GradleException("PICT exited with code ${exitCode}: ${pictOutput}")
+        }
+        def allOutputLines = pictOutput.readLines()
+        def headerIndex = allOutputLines.indexOf('A\tB\tC')
+        if (headerIndex < 0) {
+            throw new GradleException('Unexpected PICT output; expected columns A, B and C.')
+        }
+        def rows = allOutputLines.drop(headerIndex)
+        def numbered = ['Row\tA\tB\tC']
+        rows.drop(1).eachWithIndex { row, index -> numbered << "${index + 1}\t${row}" }
+        pairwiseOutput.asFile.parentFile.mkdirs()
+        pairwiseOutput.asFile.setText(numbered.join(System.lineSeparator()) + System.lineSeparator(), 'UTF-8')
+        logger.lifecycle("Generated ${rows.size() - 1} pairwise rows in ${pairwiseOutput.asFile}")
+    }
+}
+
 jacoco {
     toolVersion = '0.8.12'
 }
@@ -85,6 +130,8 @@ def JVM_SETTINGS = ['-Duser.language=en', '-Duser.country=US', '-Duser.timezone=
 tasks.withType(Test).configureEach {
     useJUnitPlatform()
     jvmArgs JVM_SETTINGS
+    // No dependency on generateQuadraticPairwise: pict.exe runs only on Windows, and the
+    // generated models/quadratic-pairwise.tsv is committed, so tests run on any OS.
 }
 
 test {
