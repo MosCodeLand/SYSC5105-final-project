@@ -1,8 +1,10 @@
-# Quadratic.solveQuadratic(a, b, c); coefficients are finite, small integers.
+# Quadratic.solveQuadratic(a, b, c)
+# Coefficients are finite, small integers.
 # Zero is included for b and c to exercise linear-looking and precision-error cases.
+
 A: 0, 1, -1, 2, -2
 B: -2, 0, 2
 C: -1, 0, 1
 
-# The solver requires a nonzero leading coefficient for a quadratic equation.
+# The solver requires a non-zero leading coefficient.
 [A] <> 0;
