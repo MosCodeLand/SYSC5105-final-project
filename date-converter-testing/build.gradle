@@ -88,6 +88,48 @@ tasks.register('generateQuadraticPairwise') {
     }
 }
 
+def datePairwiseModel = layout.projectDirectory.file('models/datehelper-pairwise.pict')
+def datePairwiseOutput = layout.projectDirectory.file('models/datehelper-pairwise.tsv')
+
+tasks.register('generateDateHelperPairwise') {
+    group = 'verification'
+    description = 'Generate the DateHelper pairwise cases with Microsoft PICT.'
+    inputs.file(datePairwiseModel)
+    outputs.file(datePairwiseOutput)
+    doLast {
+        def pict = layout.buildDirectory.file("tools/pict-${pictVersion}.exe").get().asFile
+        if (!pict.exists()) {
+            pict.parentFile.mkdirs()
+            def url = new URL("https://github.com/microsoft/pict/releases/download/v${pictVersion}/pict.exe")
+            url.openStream().withCloseable { stream -> pict.withOutputStream { out -> out << stream } }
+        }
+        def digest = java.security.MessageDigest.getInstance('SHA-256').digest(pict.bytes)
+            .collect { String.format('%02X', it) }.join()
+        if (digest != pictSha256) {
+            throw new GradleException("PICT ${pictVersion} checksum mismatch: ${digest}")
+        }
+
+        def process = new ProcessBuilder(pict.absolutePath, datePairwiseModel.asFile.absolutePath)
+            .redirectErrorStream(true).start()
+        def pictOutput = process.inputStream.getText('UTF-8')
+        def exitCode = process.waitFor()
+        if (exitCode != 0) {
+            throw new GradleException("PICT exited with code ${exitCode}: ${pictOutput}")
+        }
+        def allOutputLines = pictOutput.readLines()
+        def headerIndex = allOutputLines.indexOf('DateCase\tInputFormat\tOutputFormat')
+        if (headerIndex < 0) {
+            throw new GradleException('Unexpected PICT output for DateHelper model.')
+        }
+        def rows = allOutputLines.drop(headerIndex)
+        def numbered = ['Row\tDateCase\tInputFormat\tOutputFormat']
+        rows.drop(1).eachWithIndex { row, index -> numbered << "${index + 1}\t${row}" }
+        datePairwiseOutput.asFile.parentFile.mkdirs()
+        datePairwiseOutput.asFile.setText(numbered.join(System.lineSeparator()) + System.lineSeparator(), 'UTF-8')
+        logger.lifecycle("Generated ${rows.size() - 1} DateHelper pairwise rows in ${datePairwiseOutput.asFile}")
+    }
+}
+
 jacoco {
     toolVersion = '0.8.12'
 }

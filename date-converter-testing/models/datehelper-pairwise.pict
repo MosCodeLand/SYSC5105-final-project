@@ -1,0 +1,4 @@
+# Pairwise valid-date conversion over representative calendar dates and formats.
+DateCase: LeapDay, YearEnd, MidYear
+InputFormat: Iso, Slash
+OutputFormat: Iso, Slash, MonthName

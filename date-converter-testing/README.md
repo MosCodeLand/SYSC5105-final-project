@@ -41,10 +41,11 @@ The locale, time zone and JDK are fixed because `DateHelper` uses `Locale.getDef
 
 ## Combinatorial rows (PICT)
 
-The PICT model is `models/quadratic-pairwise.pict`. Its generated rows, numbered for traceability, are committed as `models/quadratic-pairwise.tsv`, and the tests read that file. To regenerate the rows (Windows only, since `pict.exe` is a Windows program; it is downloaded on first use):
+The PICT models are `models/quadratic-pairwise.pict` and `models/datehelper-pairwise.pict`. Their generated rows, numbered for traceability, are stored as `models/quadratic-pairwise.tsv` (13 rows) and `models/datehelper-pairwise.tsv` (9 rows); the corresponding tests read those files. To regenerate either model (Windows only, since `pict.exe` is a Windows program; it is downloaded on first use):
 
 ```bash
 gradlew generateQuadraticPairwise --rerun-tasks
+gradlew generateDateHelperPairwise --rerun-tasks
 ```
 
 Running the tests does not regenerate the rows, so the tests work on any OS.
