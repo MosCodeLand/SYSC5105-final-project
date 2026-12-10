@@ -25,24 +25,24 @@ class QuadraticCombinatorialTest {
 
     private static final String EXPECTED_EXCEPTION = "!NotEnoughPrecisionException!";
 
-    /*
-     * Expected results are keyed by the coefficients in each PICT row.
-     * Rows with c = 0 trigger the solver's precision exception.
+    /**
+     * Expected results keyed by the coefficient triple that appears in each PICT row.
+     * Rows where c = 0 are expected to throw the precision exception.
      */
     private static final Map<String, String> EXPECTED_OUTPUTS = Map.ofEntries(
         Map.entry("-2,-2,0", EXPECTED_EXCEPTION),
-        Map.entry("-1,0,0", EXPECTED_EXCEPTION),
-        Map.entry("1,2,-1", "x1 = -2.414213562373095\nx2 = 0.4142135623730951\n"),
-        Map.entry("-2,2,1", "x1 = 1.3660254037844386\nx2 = -0.36602540378443865\n"),
+        Map.entry("-1,0,0",  EXPECTED_EXCEPTION),
+        Map.entry("1,2,-1",  "x1 = -2.414213562373095\nx2 = 0.4142135623730951\n"),
+        Map.entry("-2,2,1",  "x1 = 1.3660254037844386\nx2 = -0.36602540378443865\n"),
         Map.entry("2,-2,-1", "x1 = 1.3660254037844386\nx2 = -0.36602540378443865\n"),
         Map.entry("-2,0,-1", "x1 = -0.7071067811865475i\nx2 = --0.7071067811865475i\n"),
         Map.entry("-1,-2,1", "x1 = -2.414213562373095\nx2 = 0.4142135623730951\n"),
-        Map.entry("1,2,0", EXPECTED_EXCEPTION),
-        Map.entry("1,0,1", "x1 = i\nx2 = -i\n"),
+        Map.entry("1,2,0",   EXPECTED_EXCEPTION),
+        Map.entry("1,0,1",   "x1 = i\nx2 = -i\n"),
         Map.entry("-1,2,-1", "x1 = 1\n"),
-        Map.entry("2,0,1", "x1 = 0.7071067811865475i\nx2 = -0.7071067811865475i\n"),
-        Map.entry("2,2,0", EXPECTED_EXCEPTION),
-        Map.entry("1,-2,1", "x1 = 1\n")
+        Map.entry("2,0,1",   "x1 = 0.7071067811865475i\nx2 = -0.7071067811865475i\n"),
+        Map.entry("2,2,0",   EXPECTED_EXCEPTION),
+        Map.entry("1,-2,1",  "x1 = 1\n")
     );
 
     static Stream<Arguments> generatedPairwiseRows() throws Exception {
@@ -56,17 +56,18 @@ class QuadraticCombinatorialTest {
 
         List<Arguments> rows = new ArrayList<>();
 
-        for (int index = 1; index < lines.size(); index++) {
-            String[] columns = lines.get(index).split("\\t");
-            assertEquals(4, columns.length, "Malformed PICT row " + index);
+        for (int i = 1; i < lines.size(); i++) {
+            String[] columns = lines.get(i).split("\\t");
+            assertEquals(4, columns.length, "Malformed PICT row " + i);
 
             int rowNumber = Integer.parseInt(columns[0]);
-            assertEquals(index, rowNumber, "PICT row numbers must be consecutive");
+            assertEquals(i, rowNumber, "PICT row numbers must be consecutive");
 
             String coefficients = columns[1] + "," + columns[2] + "," + columns[3];
-            String expectedOutput = EXPECTED_OUTPUTS.get(coefficients);
+            String expected = EXPECTED_OUTPUTS.get(coefficients);
+
             assertTrue(
-                expectedOutput != null,
+                expected != null,
                 "No hand-written oracle for PICT row " + rowNumber + ": " + coefficients
             );
 
@@ -75,25 +76,24 @@ class QuadraticCombinatorialTest {
                 Double.parseDouble(columns[1]),
                 Double.parseDouble(columns[2]),
                 Double.parseDouble(columns[3]),
-                expectedOutput
+                expected
             ));
         }
 
         assertEquals(
             EXPECTED_OUTPUTS.size(),
             rows.size(),
-            "Each generated row must have one oracle and one test"
+            "Each generated row must have exactly one oracle and one test"
         );
 
         return rows.stream();
     }
 
-    @ParameterizedTest(name = "{displayName} - PICT row {0}: a={1}, b={2}, c={3}")
+    @ParameterizedTest(name = "{displayName} – PICT row {0}: a={1}, b={2}, c={3}")
     @MethodSource("generatedPairwiseRows")
     @DisplayName("Pairwise rows match their hand-written oracles")
     void generatedRowsMatchExpectedOutput(
-            int row, double a, double b, double c, String expectedOutput)
-            throws Exception {
+            int row, double a, double b, double c, String expectedOutput) throws Exception {
 
         if (EXPECTED_EXCEPTION.equals(expectedOutput)) {
             assertThrows(
@@ -104,28 +104,26 @@ class QuadraticCombinatorialTest {
             return;
         }
 
-        String actualOutput = solveAndCapture(a, b, c);
-        assertEquals(expectedOutput, actualOutput, "PICT row " + row);
+        String actual = solveAndCapture(a, b, c);
+        assertEquals(expectedOutput, actual, "PICT row " + row);
     }
 
-    /*
-     * Captures the solver's printed result and normalizes platform line endings.
+    /**
+     * Captures the solver's printed result and normalises platform line endings.
      * Quadratic uses println for some lines and literal newline characters for others.
      */
-    private String solveAndCapture(double a, double b, double c)
-            throws Exception {
-
+    private String solveAndCapture(double a, double b, double c) throws Exception {
         PrintStream originalOut = System.out;
-        ByteArrayOutputStream output = new ByteArrayOutputStream();
+        ByteArrayOutputStream buffer = new ByteArrayOutputStream();
 
         try {
-            System.setOut(new PrintStream(output, true, "UTF-8"));
+            System.setOut(new PrintStream(buffer, true, StandardCharsets.UTF_8));
             Quadratic.solveQuadratic(a, b, c);
         } finally {
             System.setOut(originalOut);
         }
 
-        return new String(output.toByteArray(), StandardCharsets.UTF_8)
-            .replace("\r\n", "\n");
+        return buffer.toString(StandardCharsets.UTF_8)
+                     .replace("\r\n", "\n");
     }
 }
