@@ -1,0 +1,21 @@
+date: 2026-12-09T19:28:26
+os: Windows-11-10.0.26300-SP0
+cpu: AMD64 Family 25 Model 33 Stepping 0, AuthenticAMD
+python: 3.13.14
+timing repetitions: 5 (plus 1 untimed warm-up)
+test JVM settings: -Duser.language=en -Duser.country=US -Duser.timezone=UTC
+
+--- gradle --version ---
+------------------------------------------------------------
+Gradle 9.9.0
+------------------------------------------------------------
+
+Build time:    2026-11-06 15:49:35 UTC
+Revision:      dabfe84a6c2590fa6ecaab03ff6fefe5b838d558
+
+Kotlin:        2.4.21
+Groovy:        4.0.33
+Ant:           Apache Ant(TM) version 1.10.17 compiled on April 6 2026
+Launcher JVM:  17.0.20.1 (Eclipse Adoptium 17.0.20.1+1)
+Daemon JVM:    C:\Program Files\Eclipse Adoptium\jdk-17.0.20.101-hotspot (no Daemon JVM specified, using current Java home)
+OS:            Windows 11 10.0 amd64

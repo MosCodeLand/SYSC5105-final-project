@@ -1,0 +1,61 @@
+status,detected,class,method,line,mutator,description,killing_test
+SURVIVED,false,Quadratic,formatDouble,99,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+KILLED,true,Quadratic,formatDouble,101,EmptyObjectReturnValsMutator,"replaced return value with """" for Quadratic::formatDouble","QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:variableTranslationShiftsRoots(double, double, double)]/[test-template-invocation:#2]"
+NO_COVERAGE,false,Quadratic,formatDouble,104,EmptyObjectReturnValsMutator,"replaced return value with """" for Quadratic::formatDouble",
+NO_COVERAGE,false,Quadratic,main,156,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+NO_COVERAGE,false,Quadratic,main,186,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+NO_COVERAGE,false,Quadratic,main,141,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,153,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,157,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,160,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,162,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,165,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,169,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,175,VoidMethodCallMutator,removed call to Quadratic::solveQuadratic,
+NO_COVERAGE,false,Quadratic,main,177,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,182,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,192,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+SURVIVED,false,Quadratic,sign,67,ConditionalsBoundaryMutator,changed conditional boundary,
+SURVIVED,false,Quadratic,sign,67,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,
+KILLED,true,Quadratic,sign,67,PrimitiveReturnsMutator,replaced int return with 0 for Quadratic::sign,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:variableTranslationShiftsRoots(double, double, double)]/[test-template-invocation:#1]"
+SURVIVED,false,Quadratic,solveQuadratic,36,ConditionalsBoundaryMutator,changed conditional boundary,
+KILLED,true,Quadratic,solveQuadratic,28,MathMutator,Replaced double multiplication with division,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:variableTranslationShiftsRoots(double, double, double)]/[test-template-invocation:#2]"
+KILLED,true,Quadratic,solveQuadratic,28,MathMutator,Replaced double multiplication with division,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:coefficientScalingPreservesRoots(double, double, double)]/[test-template-invocation:#1]"
+KILLED,true,Quadratic,solveQuadratic,28,MathMutator,Replaced double multiplication with division,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:variableTranslationShiftsRoots(double, double, double)]/[test-template-invocation:#2]"
+KILLED,true,Quadratic,solveQuadratic,28,MathMutator,Replaced double subtraction with addition,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:variableTranslationShiftsRoots(double, double, double)]/[test-template-invocation:#2]"
+KILLED,true,Quadratic,solveQuadratic,32,MathMutator,Replaced double multiplication with division,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:coefficientScalingPreservesRoots(double, double, double)]/[test-template-invocation:#1]"
+KILLED,true,Quadratic,solveQuadratic,37,MathMutator,Replaced double multiplication with division,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:coefficientScalingPreservesRoots(double, double, double)]/[test-template-invocation:#3]"
+KILLED,true,Quadratic,solveQuadratic,38,MathMutator,Replaced double multiplication with division,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:coefficientScalingPreservesRoots(double, double, double)]/[test-template-invocation:#3]"
+KILLED,true,Quadratic,solveQuadratic,38,MathMutator,Replaced double multiplication with division,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:coefficientScalingPreservesRoots(double, double, double)]/[test-template-invocation:#3]"
+KILLED,true,Quadratic,solveQuadratic,38,MathMutator,Replaced double division with multiplication,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:coefficientScalingPreservesRoots(double, double, double)]/[test-template-invocation:#3]"
+KILLED,true,Quadratic,solveQuadratic,39,MathMutator,Replaced double multiplication with division,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:coefficientScalingPreservesRoots(double, double, double)]/[test-template-invocation:#3]"
+KILLED,true,Quadratic,solveQuadratic,39,MathMutator,Replaced double division with multiplication,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:coefficientScalingPreservesRoots(double, double, double)]/[test-template-invocation:#3]"
+KILLED,true,Quadratic,solveQuadratic,52,MathMutator,Replaced double multiplication with division,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:variableTranslationShiftsRoots(double, double, double)]/[test-template-invocation:#2]"
+SURVIVED,false,Quadratic,solveQuadratic,52,MathMutator,Replaced double addition with subtraction,
+KILLED,true,Quadratic,solveQuadratic,52,MathMutator,Replaced double multiplication with division,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:variableTranslationShiftsRoots(double, double, double)]/[test-template-invocation:#2]"
+KILLED,true,Quadratic,solveQuadratic,53,MathMutator,Replaced double division with multiplication,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:coefficientScalingPreservesRoots(double, double, double)]/[test-template-invocation:#1]"
+KILLED,true,Quadratic,solveQuadratic,54,MathMutator,Replaced double division with multiplication,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:variableTranslationShiftsRoots(double, double, double)]/[test-template-invocation:#2]"
+KILLED,true,Quadratic,solveQuadratic,32,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:variableTranslationShiftsRoots(double, double, double)]/[test-template-invocation:#2]"
+SURVIVED,false,Quadratic,solveQuadratic,32,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+KILLED,true,Quadratic,solveQuadratic,42,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:variableTranslationShiftsRoots(double, double, double)]/[test-template-invocation:#3]"
+SURVIVED,false,Quadratic,solveQuadratic,43,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+KILLED,true,Quadratic,solveQuadratic,45,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:variableTranslationShiftsRoots(double, double, double)]/[test-template-invocation:#3]"
+SURVIVED,false,Quadratic,solveQuadratic,46,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+SURVIVED,false,Quadratic,solveQuadratic,57,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+KILLED,true,Quadratic,solveQuadratic,36,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:coefficientScalingPreservesRoots(double, double, double)]/[test-template-invocation:#3]"
+KILLED,true,Quadratic,solveQuadratic,48,VoidMethodCallMutator,removed call to java/io/PrintStream::println,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:coefficientScalingPreservesRoots(double, double, double)]/[test-template-invocation:#3]"
+KILLED,true,Quadratic,solveQuadratic,58,VoidMethodCallMutator,removed call to java/io/PrintStream::println,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:variableTranslationShiftsRoots(double, double, double)]/[test-template-invocation:#2]"
+SURVIVED,false,Quadratic,sqrtByNewton,84,ConditionalsBoundaryMutator,changed conditional boundary,
+KILLED,true,Quadratic,sqrtByNewton,79,MathMutator,Replaced double addition with subtraction,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:coefficientScalingPreservesRoots(double, double, double)]/[test-template-invocation:#1]"
+SURVIVED,false,Quadratic,sqrtByNewton,79,MathMutator,Replaced double division with multiplication,
+KILLED,true,Quadratic,sqrtByNewton,83,MathMutator,Replaced double division with multiplication,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:coefficientScalingPreservesRoots(double, double, double)]/[test-template-invocation:#1]"
+TIMED_OUT,true,Quadratic,sqrtByNewton,83,MathMutator,Replaced double addition with subtraction,
+KILLED,true,Quadratic,sqrtByNewton,83,MathMutator,Replaced double division with multiplication,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:coefficientScalingPreservesRoots(double, double, double)]/[test-template-invocation:#1]"
+TIMED_OUT,true,Quadratic,sqrtByNewton,84,MathMutator,Replaced double subtraction with addition,
+SURVIVED,false,Quadratic,sqrtByNewton,76,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+TIMED_OUT,true,Quadratic,sqrtByNewton,84,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,
+KILLED,true,Quadratic,sqrtByNewton,89,PrimitiveReturnsMutator,replaced double return with 0.0d for Quadratic::sqrtByNewton,"QuadraticMetamorphicTest.[engine:junit-jupiter]/[class:QuadraticMetamorphicTest]/[test-template:variableTranslationShiftsRoots(double, double, double)]/[test-template-invocation:#1]"
+NO_COVERAGE,false,Quadratic,validateInput,123,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+NO_COVERAGE,false,Quadratic,validateInput,126,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+NO_COVERAGE,false,Quadratic,validateInput,126,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+NO_COVERAGE,false,Quadratic,validateInput,129,PrimitiveReturnsMutator,replaced double return with 0.0d for Quadratic::validateInput,

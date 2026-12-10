@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" tests="22" skipped="0" failures="0" errors="0" timestamp="2026-12-10T00:28:30.371Z" hostname="HUSBAND" time="0.098">
+  <properties/>
+  <testcase name="DHCP18 â€“ Shown time picker replaces text" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.029"/>
+  <testcase name="DHCP16 â€“ Date picker writes selected date without time" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.003"/>
+  <testcase name="DHCP7 â€“ Invalid date-only text returns the fallback timestamp" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.003"/>
+  <testcase name="DHCP15 â€“ Prettify overloads agree for today and a prior day" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.002"/>
+  <testcase name="DHCP4 â€“ Format a timestamp as date and time" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.001"/>
+  <testcase name="DHCP11 â€“ Hour difference handles a two-day interval" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.003"/>
+  <testcase name="DHCP19 â€“ Shown time picker appends text" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.001"/>
+  <testcase name="DHCP17 â€“ Date picker with time writes selected date" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.001"/>
+  <testcase name="DHCP13 â€“ Current date and tomorrow use the expected date shape" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.001"/>
+  <testcase name="DHCP2 â€“ Parse a slash-formatted leap day" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.0"/>
+  <testcase name="DHCP9 â€“ Any-format parser recognises a supported date" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.016"/>
+  <testcase name="DHCP10 â€“ Day difference preserves argument order" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.001"/>
+  <testcase name="DHCP8 â€“ Invalid formatted date returns the fallback timestamp" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.001"/>
+  <testcase name="DHCP14 â€“ Current-clock formatters use their expected shapes" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.001"/>
+  <testcase name="DHCP21 â€“ Same-date day difference is zero" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.001"/>
+  <testcase name="DHCP5 â€“ Format a timestamp as time" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.001"/>
+  <testcase name="DHCP1 â€“ Parse an ISO leap day" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.0"/>
+  <testcase name="DHCP20 â€“ Hidden time picker leaves text unchanged" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.0"/>
+  <testcase name="DHCP22 â€“ Same-date minute difference is zero" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.001"/>
+  <testcase name="DHCP12 â€“ Minute difference handles a two-day interval" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.0"/>
+  <testcase name="DHCP3 â€“ Format a timestamp as a date" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.0"/>
+  <testcase name="DHCP6 â€“ String date-and-time overload rejects a String formatter input" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

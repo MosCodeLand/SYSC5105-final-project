@@ -1,0 +1,61 @@
+status,detected,class,method,line,mutator,description,killing_test
+KILLED,true,Quadratic,formatDouble,99,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp06_negativeBProducesRealRoots()]
+KILLED,true,Quadratic,formatDouble,101,EmptyObjectReturnValsMutator,"replaced return value with """" for Quadratic::formatDouble",QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp06_negativeBProducesRealRoots()]
+KILLED,true,Quadratic,formatDouble,104,EmptyObjectReturnValsMutator,"replaced return value with """" for Quadratic::formatDouble",QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp03_negativeDiscriminantGivesComplexRoots()]
+NO_COVERAGE,false,Quadratic,main,156,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+NO_COVERAGE,false,Quadratic,main,186,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+NO_COVERAGE,false,Quadratic,main,141,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,153,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,157,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,160,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,162,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,165,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,169,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,175,VoidMethodCallMutator,removed call to Quadratic::solveQuadratic,
+NO_COVERAGE,false,Quadratic,main,177,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,182,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+NO_COVERAGE,false,Quadratic,main,192,VoidMethodCallMutator,removed call to java/io/PrintStream::println,
+SURVIVED,false,Quadratic,sign,67,ConditionalsBoundaryMutator,changed conditional boundary,
+KILLED,true,Quadratic,sign,67,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp01_positiveDiscriminantGivesDistinctRealRoots()]
+KILLED,true,Quadratic,sign,67,PrimitiveReturnsMutator,replaced int return with 0 for Quadratic::sign,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp06_negativeBProducesRealRoots()]
+KILLED,true,Quadratic,solveQuadratic,36,ConditionalsBoundaryMutator,changed conditional boundary,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp02_zeroDiscriminantGivesRepeatedRoot()]
+KILLED,true,Quadratic,solveQuadratic,28,MathMutator,Replaced double multiplication with division,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp07_zeroCThrowsPrecisionException()]
+TIMED_OUT,true,Quadratic,solveQuadratic,28,MathMutator,Replaced double multiplication with division,
+TIMED_OUT,true,Quadratic,solveQuadratic,28,MathMutator,Replaced double multiplication with division,
+KILLED,true,Quadratic,solveQuadratic,28,MathMutator,Replaced double subtraction with addition,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp06_negativeBProducesRealRoots()]
+KILLED,true,Quadratic,solveQuadratic,32,MathMutator,Replaced double multiplication with division,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp07_zeroCThrowsPrecisionException()]
+KILLED,true,Quadratic,solveQuadratic,37,MathMutator,Replaced double multiplication with division,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp04_zeroBProducesPureImaginaryRoots()]
+KILLED,true,Quadratic,solveQuadratic,38,MathMutator,Replaced double multiplication with division,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp04_zeroBProducesPureImaginaryRoots()]
+SURVIVED,false,Quadratic,solveQuadratic,38,MathMutator,Replaced double multiplication with division,
+KILLED,true,Quadratic,solveQuadratic,38,MathMutator,Replaced double division with multiplication,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp03_negativeDiscriminantGivesComplexRoots()]
+SURVIVED,false,Quadratic,solveQuadratic,39,MathMutator,Replaced double multiplication with division,
+KILLED,true,Quadratic,solveQuadratic,39,MathMutator,Replaced double division with multiplication,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp03_negativeDiscriminantGivesComplexRoots()]
+KILLED,true,Quadratic,solveQuadratic,52,MathMutator,Replaced double multiplication with division,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp02_zeroDiscriminantGivesRepeatedRoot()]
+KILLED,true,Quadratic,solveQuadratic,52,MathMutator,Replaced double addition with subtraction,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp06_negativeBProducesRealRoots()]
+KILLED,true,Quadratic,solveQuadratic,52,MathMutator,Replaced double multiplication with division,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp06_negativeBProducesRealRoots()]
+KILLED,true,Quadratic,solveQuadratic,53,MathMutator,Replaced double division with multiplication,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp09_smallPositiveAProducesRealRoots()]
+KILLED,true,Quadratic,solveQuadratic,54,MathMutator,Replaced double division with multiplication,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp06_negativeBProducesRealRoots()]
+KILLED,true,Quadratic,solveQuadratic,32,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp06_negativeBProducesRealRoots()]
+KILLED,true,Quadratic,solveQuadratic,32,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp08_zeroAThrowsPrecisionException()]
+KILLED,true,Quadratic,solveQuadratic,42,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp03_negativeDiscriminantGivesComplexRoots()]
+KILLED,true,Quadratic,solveQuadratic,43,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp03_negativeDiscriminantGivesComplexRoots()]
+KILLED,true,Quadratic,solveQuadratic,45,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp03_negativeDiscriminantGivesComplexRoots()]
+KILLED,true,Quadratic,solveQuadratic,46,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp03_negativeDiscriminantGivesComplexRoots()]
+KILLED,true,Quadratic,solveQuadratic,57,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp06_negativeBProducesRealRoots()]
+TIMED_OUT,true,Quadratic,solveQuadratic,36,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,
+KILLED,true,Quadratic,solveQuadratic,48,VoidMethodCallMutator,removed call to java/io/PrintStream::println,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp03_negativeDiscriminantGivesComplexRoots()]
+KILLED,true,Quadratic,solveQuadratic,58,VoidMethodCallMutator,removed call to java/io/PrintStream::println,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp06_negativeBProducesRealRoots()]
+SURVIVED,false,Quadratic,sqrtByNewton,84,ConditionalsBoundaryMutator,changed conditional boundary,
+KILLED,true,Quadratic,sqrtByNewton,79,MathMutator,Replaced double addition with subtraction,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp06_negativeBProducesRealRoots()]
+SURVIVED,false,Quadratic,sqrtByNewton,79,MathMutator,Replaced double division with multiplication,
+KILLED,true,Quadratic,sqrtByNewton,83,MathMutator,Replaced double division with multiplication,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp04_zeroBProducesPureImaginaryRoots()]
+TIMED_OUT,true,Quadratic,sqrtByNewton,83,MathMutator,Replaced double addition with subtraction,
+KILLED,true,Quadratic,sqrtByNewton,83,MathMutator,Replaced double division with multiplication,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp06_negativeBProducesRealRoots()]
+TIMED_OUT,true,Quadratic,sqrtByNewton,84,MathMutator,Replaced double subtraction with addition,
+KILLED,true,Quadratic,sqrtByNewton,76,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp02_zeroDiscriminantGivesRepeatedRoot()]
+TIMED_OUT,true,Quadratic,sqrtByNewton,84,RemoveConditionalMutator_ORDER_ELSE,removed conditional - replaced comparison check with false,
+KILLED,true,Quadratic,sqrtByNewton,89,PrimitiveReturnsMutator,replaced double return with 0.0d for Quadratic::sqrtByNewton,QuadraticCategoryPartitionTest.[engine:junit-jupiter]/[class:QuadraticCategoryPartitionTest]/[method:cp06_negativeBProducesRealRoots()]
+NO_COVERAGE,false,Quadratic,validateInput,123,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+NO_COVERAGE,false,Quadratic,validateInput,126,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+NO_COVERAGE,false,Quadratic,validateInput,126,RemoveConditionalMutator_EQUAL_ELSE,removed conditional - replaced equality check with false,
+NO_COVERAGE,false,Quadratic,validateInput,129,PrimitiveReturnsMutator,replaced double return with 0.0d for Quadratic::validateInput,

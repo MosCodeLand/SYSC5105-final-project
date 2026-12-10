@@ -1,0 +1,7 @@
+package,source_file,line,missed_branches,covered_branches
+com/fastaccess/tfl/helper,DateHelper.java,61,2,0
+com/fastaccess/tfl/helper,DateHelper.java,74,2,0
+com/fastaccess/tfl/helper,DateHelper.java,216,2,0
+com/fastaccess/tfl/helper,DateHelper.java,255,2,0
+com/fastaccess/tfl/helper,DateHelper.java,268,2,0
+com/fastaccess/tfl/helper,DateHelper.java,272,2,0

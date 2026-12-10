@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="QuadraticCategoryPartitionTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-10T00:34:38.373Z" hostname="HUSBAND" time="0.054">
+  <properties/>
+  <testcase name="CP4 â€“ Zero b produces pure imaginary roots" classname="QuadraticCategoryPartitionTest" time="0.025"/>
+  <testcase name="CP3 â€“ Negative discriminant gives complex roots" classname="QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="CP6 â€“ Negative b is supported" classname="QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="CP2 â€“ Zero discriminant gives one repeated real root" classname="QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="CP9 â€“ Small positive a is handled" classname="QuadraticCategoryPartitionTest" time="0.0"/>
+  <testcase name="CP5 â€“ Negative a is supported" classname="QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="CP7 â€“ Zero c reaches the precision-error path" classname="QuadraticCategoryPartitionTest" time="0.002"/>
+  <testcase name="CP1 â€“ Positive discriminant gives two distinct real roots" classname="QuadraticCategoryPartitionTest" time="0.001"/>
+  <testcase name="CP8 â€“ Zero a is rejected" classname="QuadraticCategoryPartitionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

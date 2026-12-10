@@ -1,0 +1,8 @@
+package,source_file,line,missed_branches,covered_branches
+,Quadratic.java,32,1,3
+,Quadratic.java,42,1,1
+,Quadratic.java,45,1,1
+,Quadratic.java,123,2,0
+,Quadratic.java,126,4,0
+,Quadratic.java,156,2,0
+,Quadratic.java,186,2,0
