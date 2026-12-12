@@ -169,6 +169,12 @@ def excludedPatterns = phaseProp == 'before' ? ['*Improved*'] : []
 // Fixed locale and time zone: DateHelper uses Locale.getDefault() and the default time zone.
 def JVM_SETTINGS = ['-Duser.language=en', '-Duser.country=US', '-Duser.timezone=UTC']
 
+// Read all Java sources as UTF-8. Without this, javac on Windows uses windows-1252 and
+// fails on non-ASCII characters (e.g. curly quotes) in comments.
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+}
+
 tasks.withType(Test).configureEach {
     useJUnitPlatform()
     jvmArgs JVM_SETTINGS

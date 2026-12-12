@@ -15,5 +15,6 @@ Running record of AI use, for the AI use statement in the report. Every file lis
 | Created the empty test class files (file name, package line and class declaration only) | `src/test/java/Quadratic*Test.java`, `src/test/java/com/fastaccess/tfl/helper/DateHelper*Test.java` | Build and tool setup |
 | Removed the test-task dependency on PICT generation (so tests run on any OS); documented PICT version, settings and regeneration in README | `build.gradle`, `README.md` | Build and tool setup |
 | Ran the student's suites and reported whether they compiled, ran and passed, and the tool output (no review of test design or tests) | none | Explaining tools and error messages |
+| Set the Java source encoding to UTF-8 so files with non-ASCII characters compile on Windows | `build.gradle` | Build and tool setup |
 | Removed the nested clone folder and the earlier AI-written `DateConverter.java`, its three test classes, `scripts/benchmark.py` and `report/report-outline.md` (deleted, not reused) | none | Repository cleanup |
 
