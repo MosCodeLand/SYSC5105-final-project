@@ -20,12 +20,6 @@ class QuadraticMetamorphicTest {
 
     private static final double TOLERANCE = 1.0e-6;
 
-    /*
-     * Three seed equations are used for each relation:
-     * 1. Two distinct real roots
-     * 2. One repeated real root
-     * 3. Two complex roots
-     */
 
     static Stream<Arguments> scalingSeeds() {
         return Stream.of(
@@ -124,11 +118,6 @@ class QuadraticMetamorphicTest {
         assertSameRoots(expectedRoots, reflectedRoots);
     }
 
-    /*
-     * Runs the solver and captures its console output.
-     * The solver returns void, so its printed roots are
-     * used as the observable result.
-     */
     private List<Root> solveAndCapture(double a, double b, double c)
             throws Exception {
 
@@ -151,17 +140,6 @@ class QuadraticMetamorphicTest {
         return parseRoots(result);
     }
 
-    /*
-     * Converts output such as:
-     * x1 = 2
-     * x2 = 3
-     *
-     * or:
-     * x1 = 1 + i
-     * x2 = 1 - i
-     *
-     * into comparable real/complex root objects.
-     */
     private List<Root> parseRoots(String output) {
         List<Root> roots = new ArrayList<>();
 
@@ -229,10 +207,6 @@ class QuadraticMetamorphicTest {
         return new Root(real, imaginary);
     }
 
-    /*
-     * Compares roots without assuming that the solver
-     * prints them in a particular order.
-     */
     private void assertSameRoots(List<Root> expected, List<Root> actual) {
         assertEquals(
             expected.size(),
@@ -263,10 +237,6 @@ class QuadraticMetamorphicTest {
         }
     }
 
-    /*
-     * Small helper class representing a complex number.
-     * No external complex-number library is required.
-     */
     private static class Root {
         private final double real;
         private final double imaginary;

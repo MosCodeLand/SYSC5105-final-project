@@ -25,10 +25,6 @@ class QuadraticCombinatorialTest {
 
     private static final String EXPECTED_EXCEPTION = "!NotEnoughPrecisionException!";
 
-    /**
-     * Expected results keyed by the coefficient triple that appears in each PICT row.
-     * Rows where c = 0 are expected to throw the precision exception.
-     */
     private static final Map<String, String> EXPECTED_OUTPUTS = Map.ofEntries(
         Map.entry("-2,-2,0", EXPECTED_EXCEPTION),
         Map.entry("-1,0,0",  EXPECTED_EXCEPTION),
@@ -108,10 +104,7 @@ class QuadraticCombinatorialTest {
         assertEquals(expectedOutput, actual, "PICT row " + row);
     }
 
-    /**
-     * Captures the solver's printed result and normalises platform line endings.
-     * Quadratic uses println for some lines and literal newline characters for others.
-     */
+
     private String solveAndCapture(double a, double b, double c) throws Exception {
         PrintStream originalOut = System.out;
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();

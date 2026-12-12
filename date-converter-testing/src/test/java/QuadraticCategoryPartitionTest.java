@@ -76,10 +76,6 @@ class QuadraticCategoryPartitionTest {
         assertEquals("x1 = -4\nx2 = -2", solveAndCapture(0.5, 3.0, 4.0));
     }
 
-    /**
-     * Captures the solver's printed result and normalises platform line endings.
-     * Quadratic uses println for some lines and literal newline characters for others.
-     */
     private String solveAndCapture(double a, double b, double c) throws Exception {
         PrintStream originalOut = System.out;
         ByteArrayOutputStream buffer = new ByteArrayOutputStream();
