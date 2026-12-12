@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="QuadraticCombinatorialImprovedTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:08:10.946Z" hostname="HUSBAND" time="0.07">
+  <properties/>
+  <testcase name="Pairwise rows match their hand-written oracles – PICT row 1: a=-2.0, b=-2.0, c=0.0" classname="QuadraticCombinatorialImprovedTest" time="0.009"/>
+  <testcase name="Pairwise rows match their hand-written oracles – PICT row 2: a=-1.0, b=0.0, c=0.0" classname="QuadraticCombinatorialImprovedTest" time="0.001"/>
+  <testcase name="Pairwise rows match their hand-written oracles – PICT row 3: a=1.0, b=2.0, c=-1.0" classname="QuadraticCombinatorialImprovedTest" time="0.001"/>
+  <testcase name="Pairwise rows match their hand-written oracles – PICT row 4: a=-2.0, b=2.0, c=1.0" classname="QuadraticCombinatorialImprovedTest" time="0.0"/>
+  <testcase name="Pairwise rows match their hand-written oracles – PICT row 5: a=2.0, b=-2.0, c=-1.0" classname="QuadraticCombinatorialImprovedTest" time="0.001"/>
+  <testcase name="Pairwise rows match their hand-written oracles – PICT row 6: a=-2.0, b=0.0, c=-1.0" classname="QuadraticCombinatorialImprovedTest" time="0.001"/>
+  <testcase name="Pairwise rows match their hand-written oracles – PICT row 7: a=-1.0, b=-2.0, c=1.0" classname="QuadraticCombinatorialImprovedTest" time="0.0"/>
+  <testcase name="Pairwise rows match their hand-written oracles – PICT row 8: a=1.0, b=2.0, c=0.0" classname="QuadraticCombinatorialImprovedTest" time="0.0"/>
+  <testcase name="Pairwise rows match their hand-written oracles – PICT row 9: a=1.0, b=0.0, c=1.0" classname="QuadraticCombinatorialImprovedTest" time="0.001"/>
+  <testcase name="Pairwise rows match their hand-written oracles – PICT row 10: a=-1.0, b=2.0, c=-1.0" classname="QuadraticCombinatorialImprovedTest" time="0.0"/>
+  <testcase name="Pairwise rows match their hand-written oracles – PICT row 11: a=2.0, b=0.0, c=1.0" classname="QuadraticCombinatorialImprovedTest" time="0.0"/>
+  <testcase name="Pairwise rows match their hand-written oracles – PICT row 12: a=2.0, b=2.0, c=0.0" classname="QuadraticCombinatorialImprovedTest" time="0.001"/>
+  <testcase name="Pairwise rows match their hand-written oracles – PICT row 13: a=1.0, b=-2.0, c=1.0" classname="QuadraticCombinatorialImprovedTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.fastaccess.tfl.helper.DateHelperMetamorphicImprovedTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:03:25.452Z" hostname="HUSBAND" time="0.018">
+  <properties/>
+  <testcase name="[1] 1709210040000" classname="com.fastaccess.tfl.helper.DateHelperMetamorphicImprovedTest" time="0.0"/>
+  <testcase name="[2] 1718440200000" classname="com.fastaccess.tfl.helper.DateHelperMetamorphicImprovedTest" time="0.0"/>
+  <testcase name="[3] 1735686900000" classname="com.fastaccess.tfl.helper.DateHelperMetamorphicImprovedTest" time="0.0"/>
+  <testcase name="MR4 – getDateFromDays offset is observable" classname="com.fastaccess.tfl.helper.DateHelperMetamorphicImprovedTest" time="0.001"/>
+  <testcase name="[1] 2024-02-29" classname="com.fastaccess.tfl.helper.DateHelperMetamorphicImprovedTest" time="0.001"/>
+  <testcase name="[2] 2024-06-15" classname="com.fastaccess.tfl.helper.DateHelperMetamorphicImprovedTest" time="0.001"/>
+  <testcase name="[3] 2024-12-31" classname="com.fastaccess.tfl.helper.DateHelperMetamorphicImprovedTest" time="0.0"/>
+  <testcase name="[1] 2024-02-29, 10:00:00AM, 2024-03-02, 10:00:00AM" classname="com.fastaccess.tfl.helper.DateHelperMetamorphicImprovedTest" time="0.001"/>
+  <testcase name="[2] 2024-06-15, 08:30:00AM, 2024-06-16, 08:30:00AM" classname="com.fastaccess.tfl.helper.DateHelperMetamorphicImprovedTest" time="0.001"/>
+  <testcase name="[3] 2024-12-30, 11:15:00PM, 2024-12-31, 11:15:00PM" classname="com.fastaccess.tfl.helper.DateHelperMetamorphicImprovedTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

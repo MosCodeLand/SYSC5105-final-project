@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.fastaccess.tfl.helper.DateHelperCategoryPartitionImprovedTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:03:25.153Z" hostname="HUSBAND" time="0.063">
+  <properties/>
+  <testcase name="DHCP16 – Date picker without time writes only the date" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionImprovedTest" time="0.028"/>
+  <testcase name="DHCP17 – Date picker with time writes the date (time path taken)" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionImprovedTest" time="0.001"/>
+  <testcase name="DHCP13 – Current date and tomorrow use the expected date shape" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionImprovedTest" time="0.002"/>
+  <testcase name="DHCP15 – Prettify overloads agree and today uses short form" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionImprovedTest" time="0.003"/>
+  <testcase name="DHCP14 – getDateFromDays respects the offset (kills missing add)" classname="com.fastaccess.tfl.helper.DateHelperCategoryPartitionImprovedTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

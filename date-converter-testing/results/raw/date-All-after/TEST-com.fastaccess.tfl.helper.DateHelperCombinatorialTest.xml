@@ -1,15 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-10T00:30:24.234Z" hostname="HUSBAND" time="0.045">
+<testsuite name="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" tests="9" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:03:25.438Z" hostname="HUSBAND" time="0.013">
   <properties/>
-  <testcase name="DateHelper pairwise row 1: MidYear, Iso â†’ Iso" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.005"/>
-  <testcase name="DateHelper pairwise row 2: YearEnd, Iso â†’ MonthName" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.0"/>
-  <testcase name="DateHelper pairwise row 3: LeapDay, Slash â†’ Iso" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.0"/>
-  <testcase name="DateHelper pairwise row 4: LeapDay, Iso â†’ Slash" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.0"/>
-  <testcase name="DateHelper pairwise row 5: YearEnd, Slash â†’ Iso" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.0"/>
-  <testcase name="DateHelper pairwise row 6: LeapDay, Slash â†’ MonthName" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.001"/>
-  <testcase name="DateHelper pairwise row 7: YearEnd, Slash â†’ Slash" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.001"/>
-  <testcase name="DateHelper pairwise row 8: MidYear, Slash â†’ Slash" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.001"/>
-  <testcase name="DateHelper pairwise row 9: MidYear, Iso â†’ MonthName" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.001"/>
+  <testcase name="DateHelper pairwise row 1: MidYear, Iso → Iso" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.002"/>
+  <testcase name="DateHelper pairwise row 2: YearEnd, Iso → MonthName" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.001"/>
+  <testcase name="DateHelper pairwise row 3: LeapDay, Slash → Iso" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.001"/>
+  <testcase name="DateHelper pairwise row 4: LeapDay, Iso → Slash" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.001"/>
+  <testcase name="DateHelper pairwise row 5: YearEnd, Slash → Iso" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.001"/>
+  <testcase name="DateHelper pairwise row 6: LeapDay, Slash → MonthName" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.001"/>
+  <testcase name="DateHelper pairwise row 7: YearEnd, Slash → Slash" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.0"/>
+  <testcase name="DateHelper pairwise row 8: MidYear, Slash → Slash" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.0"/>
+  <testcase name="DateHelper pairwise row 9: MidYear, Iso → MonthName" classname="com.fastaccess.tfl.helper.DateHelperCombinatorialTest" time="0.0"/>
   <system-out><![CDATA[]]></system-out>
   <system-err><![CDATA[]]></system-err>
 </testsuite>
